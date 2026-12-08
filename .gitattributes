@@ -1,0 +1,4 @@
+# Normalise line endings: Linux servers and Docker need LF
+* text=auto eol=lf
+*.png binary
+*.ico binary
