@@ -1,0 +1,63 @@
+export type Label = { en: string; si: string };
+
+export type Staff = { id: number; name: string; phone: string; role: string; capabilities: string[] };
+
+export type SellerStats = {
+  total_ads: number; rejected_ads: number; reports_against: number;
+  account_age_days: number; is_verified: boolean; is_active: boolean;
+};
+
+export type AdminListing = {
+  id: number; slug: string; category: string; subcategory: string; title: string; description: string;
+  price: number | null; price_negotiable: boolean; district: string; city: string | null; contact_phone: string;
+  attributes: Record<string, string | number>; status: string; reject_reason: string | null; is_top: boolean;
+  views: number; created_at: string; published_at: string | null; expires_at: string | null;
+  images: { id: number; url: string; thumb_url: string }[];
+  seller: { id: number; name: string; member_since: string };
+  flags: string[]; submitted_at: string | null; reviewed_at: string | null;
+  claimed_by: string | null; claimed_until: string | null; seller_phone: string; seller_stats: SellerStats;
+};
+
+export type ListingCard = {
+  id: number; slug: string; category: string; subcategory: string; title: string; price: number | null;
+  district: string; city: string | null; status: string; reject_reason?: string | null; is_top: boolean;
+  created_at: string; thumb_url: string | null;
+};
+
+export type ReasonTpl = { id: number; text_en: string; text_si: string };
+
+export type ReportGroup = {
+  listing_id: number; listing_title: string; listing_status: string; count: number;
+  reasons: Record<string, number>; details: string[]; latest_at: string;
+};
+
+export type UserRow = {
+  id: number; name: string; phone: string; role: string; is_active: boolean; is_verified: boolean;
+  created_at: string; ads: number;
+};
+
+export type UserDetail = UserRow & {
+  totp_enabled: boolean; stats: SellerStats; listings: ListingCard[];
+  notes: { id: number; text: string; author: string; created_at: string }[];
+};
+
+export type AuditRow = {
+  id: number; actor: string | null; actor_id: number | null; action: string; target_type: string | null;
+  target_id: number | null; details: Record<string, unknown>; ip: string | null; created_at: string;
+};
+
+export type Overview = {
+  pending: number; live: number; new_ads_24h: number; new_users_24h: number; open_reports: number; users: number;
+  oldest_pending_office_minutes: number | null; median_review_office_minutes_7d: number | null;
+  listings_by_status: Record<string, number>; revenue_month_lkr: number;
+};
+
+export type DayStat = { date: string; new_ads: number; approved: number; new_users: number; reports: number };
+
+export type Term = { id: number; kind: "word" | "phone"; value: string; created_at: string };
+
+export type Category = {
+  slug: string; label: Label;
+  subcategories: { slug: string; label: Label }[];
+  fields: { key: string; type: string; label: Label; options?: { value: string; label: Label }[] }[];
+};

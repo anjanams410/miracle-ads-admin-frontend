@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --muted: #eceff3;
+  --line: #dce2e8;
+  --ink: #16202a;
+  --faint: #5b6a78;
+  --brand: #0b4f8a;
+  --danger: #c0392b;
+  --ok: #1e8449;
+  --warn: #f5b800;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141a;
+    --surface: #161f28;
+    --muted: #1e2933;
+    --line: #2a3743;
+    --ink: #e7edf3;
+    --faint: #9aaaba;
+    --brand: #4c9be0;
+    --danger: #e57368;
+    --ok: #52be80;
+    --warn: #f5b800;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-faint: var(--faint);
+  --color-brand: var(--brand);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Noto Sans Sinhala", "Iskoola Pota", sans-serif;
+}
+
+kbd {
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+}

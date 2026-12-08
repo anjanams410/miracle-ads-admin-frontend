@@ -1,0 +1,56 @@
+export type Lang = "en" | "si";
+
+const en = {
+  overview: "Overview", moderation: "Moderation", reports: "Reports", users: "Users", audit: "Audit log",
+  settings: "Safety settings", logout: "Log out",
+  pending: "Pending", live: "Live", rejected: "Rejected", sold: "Sold", deleted: "Deleted",
+  newAds24h: "New ads (24 h)", newUsers24h: "New users (24 h)", openReports: "Open reports", liveAds: "Live ads",
+  oldestPending: "Oldest pending", medianReview: "Median review time (7 days)", officeMin: "office min",
+  last30: "Last 30 days", approve: "Approve", reject: "Reject", takeDown: "Take down", undo: "Undo",
+  approved: "Approved", rejectedMsg: "Rejected", chooseReason: "Choose a reason", note: "Note to seller (optional)",
+  queueEmpty: "Nothing waiting. Great work!", reviewing: "is reviewing this ad", seller: "Seller",
+  sellerAds: "ads", sellerRejected: "rejected", sellerReports: "reports", accountAge: "days old",
+  verified: "Verified", blocked: "Blocked", flags: "Flags", details: "Details", description: "Description",
+  keys: "Keys: A approve · R reject · J/K next/previous", waiting: "waiting",
+  resolve: "Resolve", openAd: "Open ad", blockSeller: "Block seller", search: "Search", name: "Name",
+  phone: "Phone", role: "Role", status: "Status", ads: "Ads", joined: "Joined", block: "Block", unblock: "Unblock",
+  verify: "Mark verified", unverify: "Remove verified", notes: "Notes", addNote: "Add note", save: "Save",
+  reason: "Reason", changeRole: "Change role", reset2fa: "Reset 2FA", twofa: "2FA",
+  bannedWords: "Banned words", blockedPhones: "Blocked phone numbers", rejectReasons: "Reject reasons",
+  add: "Add", remove: "Remove", when: "When", who: "Who", action: "Action", target: "Target", ip: "IP",
+  filterAction: "Filter by action (e.g. listing.)", login: "Staff login", password: "Password", code: "6-digit code",
+  next: "Continue", setup2fa: "Set up two-factor authentication",
+  setup2faHelp: "Scan this QR code with Google Authenticator or Microsoft Authenticator, then enter the 6-digit code.",
+  manualKey: "Or enter this key manually:", enterCode: "Enter the 6-digit code from your authenticator app.",
+  noAccess: "Your role does not have access to this page.", all: "All", loading: "Loading…",
+};
+
+const si: typeof en = {
+  overview: "සාරාංශය", moderation: "පරීක්ෂාව", reports: "පැමිණිලි", users: "පරිශීලකයින්", audit: "Audit ලොගය",
+  settings: "ආරක්ෂක සැකසුම්", logout: "ඉවත් වන්න",
+  pending: "බලාපොරොත්තුවෙන්", live: "පළ වී ඇත", rejected: "ප්‍රතික්ෂේපිත", sold: "විකිණුණා", deleted: "මකා ඇත",
+  newAds24h: "නව දැන්වීම් (පැය 24)", newUsers24h: "නව පරිශීලකයින් (පැය 24)", openReports: "විවෘත පැමිණිලි",
+  liveAds: "පළ වූ දැන්වීම්", oldestPending: "පැරණිම බලාපොරොත්තුව", medianReview: "මධ්‍ය පරීක්ෂණ කාලය (දින 7)",
+  officeMin: "කාර්යාල මිනි.", last30: "පසුගිය දින 30", approve: "අනුමත කරන්න", reject: "ප්‍රතික්ෂේප කරන්න",
+  takeDown: "ඉවත් කරන්න", undo: "අහෝසි කරන්න", approved: "අනුමත කළා", rejectedMsg: "ප්‍රතික්ෂේප කළා",
+  chooseReason: "හේතුවක් තෝරන්න", note: "විකුණුම්කරුට සටහනක් (අත්‍යවශ්‍ය නැත)",
+  queueEmpty: "බලාපොරොත්තුවෙන් කිසිවක් නැත. නියමයි!", reviewing: "මෙම දැන්වීම පරීක්ෂා කරමින් සිටී",
+  seller: "විකුණුම්කරු", sellerAds: "දැන්වීම්", sellerRejected: "ප්‍රතික්ෂේපිත", sellerReports: "පැමිණිලි",
+  accountAge: "දින", verified: "තහවුරු කළ", blocked: "අවහිර කළ", flags: "අනතුරු සලකුණු", details: "තොරතුරු",
+  description: "විස්තරය", keys: "යතුරු: A අනුමත · R ප්‍රතික්ෂේප · J/K ඊළඟ/පෙර", waiting: "බලා සිටී",
+  resolve: "විසඳුණා", openAd: "දැන්වීම බලන්න", blockSeller: "විකුණුම්කරු අවහිර කරන්න", search: "සොයන්න",
+  name: "නම", phone: "දුරකථනය", role: "භූමිකාව", status: "තත්ත්වය", ads: "දැන්වීම්", joined: "එක් වූයේ",
+  block: "අවහිර කරන්න", unblock: "අවහිරය ඉවත් කරන්න", verify: "තහවුරු ලෙස සලකුණු කරන්න",
+  unverify: "තහවුරු ලකුණ ඉවත් කරන්න", notes: "සටහන්", addNote: "සටහනක් එක් කරන්න", save: "සුරකින්න",
+  reason: "හේතුව", changeRole: "භූමිකාව වෙනස් කරන්න", reset2fa: "2FA යළි සකසන්න", twofa: "2FA",
+  bannedWords: "තහනම් වචන", blockedPhones: "අවහිර කළ දුරකථන අංක", rejectReasons: "ප්‍රතික්ෂේප හේතු",
+  add: "එක් කරන්න", remove: "ඉවත් කරන්න", when: "කවදා", who: "කවුද", action: "ක්‍රියාව", target: "ඉලක්කය",
+  ip: "IP", filterAction: "ක්‍රියාව අනුව (උදා: listing.)", login: "කාර්ය මණ්ඩල පිවිසුම", password: "මුරපදය",
+  code: "අංක 6ක කේතය", next: "ඉදිරියට", setup2fa: "ද්වි-පියවර සත්‍යාපනය සකසන්න",
+  setup2faHelp: "Google Authenticator හෝ Microsoft Authenticator මගින් මෙම QR කේතය scan කර, අංක 6ක කේතය ඇතුළත් කරන්න.",
+  manualKey: "නැතහොත් මෙම යතුර අතින් ඇතුළත් කරන්න:", enterCode: "Authenticator app එකේ අංක 6ක කේතය ඇතුළත් කරන්න.",
+  noAccess: "ඔබේ භූමිකාවට මෙම පිටුවට ප්‍රවේශය නැත.", all: "සියල්ල", loading: "පූරණය වෙමින්…",
+};
+
+export const dict = { en, si };
+export type Dict = typeof en;
