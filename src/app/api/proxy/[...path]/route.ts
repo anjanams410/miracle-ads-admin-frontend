@@ -31,11 +31,15 @@ async function handle(req: Request, ctx: { params: Promise<{ path: string[] }> }
     cache: "no-store",
   };
   const upstream = await fetch(`${API_URL}/${joined}${url.search}`, init);
-  const body = upstream.status === 204 ? null : await upstream.text();
-  const res = new NextResponse(body, {
-    status: upstream.status,
-    headers: { "Content-Type": upstream.headers.get("content-type") || "application/json", "Cache-Control": "no-store" },
-  });
+  // binary-safe: payment slips (images/PDF) and CSV exports pass through unchanged
+  const body = upstream.status === 204 ? null : await upstream.arrayBuffer();
+  const headers: Record<string, string> = {
+    "Content-Type": upstream.headers.get("content-type") || "application/json",
+    "Cache-Control": "no-store",
+  };
+  const disposition = upstream.headers.get("content-disposition");
+  if (disposition) headers["Content-Disposition"] = disposition;
+  const res = new NextResponse(body, { status: upstream.status, headers });
   if (upstream.status === 401) res.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
   else res.cookies.set(SESSION_COOKIE, token, cookieOptions(IDLE_SECONDS)); // sliding inactivity timeout
   return res;

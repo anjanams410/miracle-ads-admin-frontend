@@ -20,6 +20,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/moderation", label: t.moderation, cap: "ads.moderate", badge: ov?.pending },
     { href: "/reports", label: t.reports, cap: "reports.manage", badge: ov?.open_reports },
     { href: "/users", label: t.users, cap: "users.view" },
+    { href: "/payments", label: t.payments, cap: "revenue.view" },
     { href: "/audit", label: t.audit, cap: "audit.view" },
     { href: "/settings", label: t.settings, cap: "safety.manage" },
   ].filter((n) => me?.capabilities.includes(n.cap));

@@ -49,7 +49,7 @@ export type AuditRow = {
 export type Overview = {
   pending: number; live: number; new_ads_24h: number; new_users_24h: number; open_reports: number; users: number;
   oldest_pending_office_minutes: number | null; median_review_office_minutes_7d: number | null;
-  listings_by_status: Record<string, number>; revenue_month_lkr: number;
+  listings_by_status: Record<string, number>; revenue_month_lkr: number; paid_promotions_enabled: boolean;
 };
 
 export type DayStat = { date: string; new_ads: number; approved: number; new_users: number; reports: number };

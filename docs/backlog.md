@@ -12,7 +12,8 @@ AD-401, 402 · AD-501, 502, 503, 504 · AD-602 (take down) · AD-801, 803 · AD-
 plus a few R2 stories.
 🟡 Partly done: AD-305 bulk approve (API ready, no UI yet) · AD-601 (search is inside Moderation) · AD-1001 (role change
 on an existing user works; an invite flow doesn't exist yet).
-⬜ Next: AD-204, AD-700–704 (payments, behind a feature flag), AD-802, AD-902, AD-1101.
+✅ Also done: **AD-700, 701, 702, 703, 704** (payments behind the D3 switch, tested end to end).
+⬜ Next: AD-204, AD-802, AD-902, AD-1101.
 
 | Epic | Name | Release | Depends on (API) |
 |---|---|---|---|

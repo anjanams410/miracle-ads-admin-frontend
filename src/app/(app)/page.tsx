@@ -39,7 +39,9 @@ export default function OverviewPage() {
           <Kpi label={t.liveAds} value={o.live.toLocaleString()} />
           <Kpi label={t.newAds24h} value={o.new_ads_24h} />
           <Kpi label={t.newUsers24h} value={o.new_users_24h} hint={`${o.users.toLocaleString()} total`} />
-          <Kpi label="Revenue (month)" value="—" hint="Paid promotions are off (D3)" />
+          <Kpi label={`${t.revenue} (${new Date().toLocaleString("en", { month: "short" })})`}
+               value={`Rs ${o.revenue_month_lkr.toLocaleString("en-LK")}`}
+               hint={o.paid_promotions_enabled ? t.paidOn : t.paidOff} />
         </div>
       )}
       <Card title={t.last30}>

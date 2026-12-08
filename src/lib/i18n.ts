@@ -23,6 +23,12 @@ const en = {
   setup2faHelp: "Scan this QR code with Google Authenticator or Microsoft Authenticator, then enter the 6-digit code.",
   manualKey: "Or enter this key manually:", enterCode: "Enter the 6-digit code from your authenticator app.",
   noAccess: "Your role does not have access to this page.", all: "All", loading: "Loading…",
+  payments: "Payments", revenue: "Revenue", packages: "Packages", paidSwitch: "Paid promotions",
+  paidOn: "ON: sellers can buy promotions", paidOff: "OFF: hidden from sellers (D3)", bankDetails: "Bank details shown to sellers",
+  confirm: "Confirm", slip: "View slip", month: "Month", downloadCsv: "Download ledger (CSV)", total: "Total",
+  byPackage: "By package", byCategory: "By category", kind: "Type", price: "Price (LKR)", days: "Days",
+  active: "Active", amount: "Amount", buyer: "Buyer", reference: "Reference", receipt: "Receipt", entries: "payments",
+  confirmed: "Confirmed", pendingPayments: "Waiting", rejectedPayments: "Rejected",
 };
 
 const si: typeof en = {
@@ -50,6 +56,13 @@ const si: typeof en = {
   setup2faHelp: "Google Authenticator හෝ Microsoft Authenticator මගින් මෙම QR කේතය scan කර, අංක 6ක කේතය ඇතුළත් කරන්න.",
   manualKey: "නැතහොත් මෙම යතුර අතින් ඇතුළත් කරන්න:", enterCode: "Authenticator app එකේ අංක 6ක කේතය ඇතුළත් කරන්න.",
   noAccess: "ඔබේ භූමිකාවට මෙම පිටුවට ප්‍රවේශය නැත.", all: "සියල්ල", loading: "පූරණය වෙමින්…",
+  payments: "ගෙවීම්", revenue: "ආදායම", packages: "පැකේජ", paidSwitch: "ගෙවන ප්‍රවර්ධන",
+  paidOn: "ක්‍රියාත්මකයි: විකුණුම්කරුවන්ට මිලදී ගත හැක", paidOff: "අක්‍රියයි: විකුණුම්කරුවන්ට සඟවා ඇත (D3)",
+  bankDetails: "විකුණුම්කරුවන්ට පෙන්වන බැංකු තොරතුරු", confirm: "තහවුරු කරන්න", slip: "රිසිට්පත බලන්න", month: "මාසය",
+  downloadCsv: "ලෙජරය බාගන්න (CSV)", total: "එකතුව", byPackage: "පැකේජය අනුව", byCategory: "කාණ්ඩය අනුව",
+  kind: "වර්ගය", price: "මිල (රු.)", days: "දින", active: "සක්‍රිය", amount: "මුදල", buyer: "ගැනුම්කරු",
+  reference: "යොමු අංකය", receipt: "රිසිට්පත", entries: "ගෙවීම්", confirmed: "තහවුරුයි", pendingPayments: "බලා සිටී",
+  rejectedPayments: "ප්‍රතික්ෂේපිත",
 };
 
 export const dict = { en, si };
