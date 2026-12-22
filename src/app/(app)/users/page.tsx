@@ -29,7 +29,7 @@ export default function UsersPage() {
         <select value={role} onChange={(e) => setRole(e.target.value)} className="rounded-md border border-line bg-surface px-2 text-sm">
           <option value="">{t.all}</option>
           <option value="user">user</option>
-          <option value="staff">staff</option>
+          <option value="any_staff">{t.staffNav}</option>
         </select>
         <Button variant="primary">{t.search}</Button>
       </form>

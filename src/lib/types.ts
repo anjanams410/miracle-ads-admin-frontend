@@ -61,3 +61,10 @@ export type Category = {
   subcategories: { slug: string; label: Label }[];
   fields: { key: string; type: string; label: Label; options?: { value: string; label: Label }[] }[];
 };
+
+export type Capability = { key: string; label_en: string; label_si: string; group: string };
+export type Role = {
+  key: string; name: string; description: string; capabilities: string[];
+  built_in: boolean; locked: boolean; members: number; updated_at: string | null;
+};
+export type StaffRow = { id: number; name: string; phone: string; role: string; is_active: boolean; totp_enabled: boolean; created_at: string };

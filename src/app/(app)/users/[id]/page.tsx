@@ -4,9 +4,7 @@ import { use, useState } from "react";
 import { useCan, useLang, useStaff } from "@/components/providers";
 import { Button, Card, ErrorText, NoAccess, StatusBadge, fmtDate, fmtPrice } from "@/components/ui";
 import { api, post } from "@/lib/api";
-import type { UserDetail } from "@/lib/types";
-
-const ROLES = ["user", "moderator", "finance", "viewer", "super_admin"];
+import type { Role, UserDetail } from "@/lib/types";
 
 export default function UserPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -21,6 +19,10 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
   const [role, setRole] = useState("");
 
   const user = useQuery({ queryKey: ["user", id], queryFn: () => api<UserDetail>(`admin/users/${id}`), enabled: canView });
+  const roles = useQuery({ queryKey: ["roles"], queryFn: () => api<Role[]>("admin/roles"), enabled: canStaff });
+  // only roles this staff member may give (the API enforces the same rule)
+  const mine = new Set(me?.capabilities ?? []);
+  const grantable = (roles.data ?? []).filter((r) => me?.role === "super_admin" || (!r.locked && r.capabilities.every((c) => mine.has(c))));
   const act = useMutation({
     mutationFn: ({ path, body }: { path: string; body?: object }) => post(`admin/users/${id}/${path}`, body),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["user", id] }); qc.invalidateQueries({ queryKey: ["users"] }); setNote(""); setReason(""); },
@@ -88,7 +90,9 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
               <div className="flex gap-2">
                 <select value={role || u.role} onChange={(e) => setRole(e.target.value)}
                         className="flex-1 rounded-md border border-line bg-surface px-2 text-sm">
-                  {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                  <option value="user">user</option>
+                  {grantable.map((r) => <option key={r.key} value={r.key}>{r.name}</option>)}
+                  {u.role !== "user" && !grantable.some((r) => r.key === u.role) && <option value={u.role}>{u.role}</option>}
                 </select>
                 <Button variant="primary" disabled={!role || role === u.role || act.isPending}
                         onClick={() => act.mutate({ path: "role", body: { role } })}>{t.save}</Button>

@@ -29,8 +29,23 @@ const en = {
   byPackage: "By package", byCategory: "By category", kind: "Type", price: "Price (LKR)", days: "Days",
   active: "Active", amount: "Amount", buyer: "Buyer", reference: "Reference", receipt: "Receipt", entries: "payments",
   confirmed: "Confirmed", pendingPayments: "Waiting", rejectedPayments: "Rejected",
+  // staff, roles, my account
+  staffNav: "Staff", rolesNav: "Roles & permissions", myAccount: "My account", saved: "Saved", cancel: "Cancel",
+  changePassword: "Change password", currentPassword: "Current password", newPassword: "New password",
+  confirmPassword: "Type the new password again", passwordsDontMatch: "The two new passwords are not the same",
+  passwordRule: "At least 10 characters, with letters and numbers",
+  passwordChanged: "Password changed. Please log in again with the new password.",
+  addStaff: "Add a staff member", firstPassword: "First password (they change it after logging in)",
+  resetPassword: "Reset password", resetPasswordHelp: "Sets a new password and logs them out everywhere.",
+  staffEmpty: "No staff yet.", twofaOn: "2FA on", twofaOff: "2FA not set up yet",
+  newRole: "New role", roleKey: "Key (lowercase, e.g. sales_team)", roleName: "Role name", members: "people",
+  lockedRole: "Owner role: always has every permission and cannot be changed.",
+  rolesReadOnly: "Only the super admin can create or change roles.", savePermissions: "Save permissions",
+  deleteRole: "Delete role", deleteRoleHelp: "Move everyone out of this role before deleting it.",
+  builtIn: "Built-in", custom: "Custom",
+  capGroup_dashboard: "Dashboard", capGroup_ads: "Ads", capGroup_users: "Users", capGroup_money: "Money",
+  capGroup_admin: "Administration",
 };
-
 const si: typeof en = {
   overview: "සාරාංශය", moderation: "පරීක්ෂාව", reports: "පැමිණිලි", users: "පරිශීලකයින්", audit: "Audit ලොගය",
   settings: "ආරක්ෂක සැකසුම්", logout: "ඉවත් වන්න",
@@ -63,7 +78,22 @@ const si: typeof en = {
   kind: "වර්ගය", price: "මිල (රු.)", days: "දින", active: "සක්‍රිය", amount: "මුදල", buyer: "ගැනුම්කරු",
   reference: "යොමු අංකය", receipt: "රිසිට්පත", entries: "ගෙවීම්", confirmed: "තහවුරුයි", pendingPayments: "බලා සිටී",
   rejectedPayments: "ප්‍රතික්ෂේපිත",
+  // staff, roles, my account
+  staffNav: "කාර්ය මණ්ඩලය", rolesNav: "භූමිකා සහ අවසර", myAccount: "මගේ ගිණුම", saved: "සුරැකිණි", cancel: "අවලංගු කරන්න",
+  changePassword: "මුරපදය වෙනස් කරන්න", currentPassword: "දැනට ඇති මුරපදය", newPassword: "නව මුරපදය",
+  confirmPassword: "නව මුරපදය නැවත ලියන්න", passwordsDontMatch: "නව මුරපද දෙක සමාන නැත",
+  passwordRule: "අවම අකුරු 10ක්, අකුරු සහ ඉලක්කම් සමඟ",
+  passwordChanged: "මුරපදය වෙනස් විය. නව මුරපදයෙන් නැවත පිවිසෙන්න.",
+  addStaff: "කාර්ය මණ්ඩල සාමාජිකයෙකු එක් කරන්න", firstPassword: "පළමු මුරපදය (පිවිසීමෙන් පසු ඔවුන් එය වෙනස් කරයි)",
+  resetPassword: "මුරපදය යළි සකසන්න", resetPasswordHelp: "නව මුරපදයක් දමා සියලු තැන්වලින් ඉවත් කරයි.",
+  staffEmpty: "තවම කාර්ය මණ්ඩලය නැත.", twofaOn: "2FA සක්‍රියයි", twofaOff: "2FA තවම සකසා නැත",
+  newRole: "නව භූමිකාවක්", roleKey: "යතුර (කුඩා අකුරු, උදා: sales_team)", roleName: "භූමිකාවේ නම", members: "දෙනා",
+  lockedRole: "හිමිකරු භූමිකාව: සෑම අවසරයක්ම ඇත, වෙනස් කළ නොහැක.",
+  rolesReadOnly: "භූමිකා සෑදීමට හෝ වෙනස් කිරීමට හැක්කේ සුපිරි පරිපාලකට පමණි.", savePermissions: "අවසර සුරකින්න",
+  deleteRole: "භූමිකාව මකන්න", deleteRoleHelp: "මකන්න පෙර සියලු දෙනා වෙනත් භූමිකාවකට මාරු කරන්න.",
+  builtIn: "මූලික", custom: "අභිරුචි",
+  capGroup_dashboard: "පුවරුව", capGroup_ads: "දැන්වීම්", capGroup_users: "පරිශීලකයන්", capGroup_money: "මුදල්",
+  capGroup_admin: "පරිපාලනය",
 };
-
 export const dict = { en, si };
 export type Dict = typeof en;
