@@ -37,19 +37,21 @@ function ResetPassword({ s }: { s: StaffRow }) {
 function AddStaff({ roles }: { roles: Role[] }) {
   const { t } = useLang();
   const qc = useQueryClient();
-  const [form, setForm] = useState({ name: "", phone: "", role: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", role: "", password: "" });
   const create = useMutation({
-    mutationFn: () => post<StaffRow>("admin/staff", form),
-    onSuccess: () => { setForm({ name: "", phone: "", role: "", password: "" }); qc.invalidateQueries({ queryKey: ["staff"] }); },
+    mutationFn: () => post<StaffRow>("admin/staff", { ...form, phone: form.phone.trim() || null }),
+    onSuccess: () => { setForm({ name: "", email: "", phone: "", role: "", password: "" }); qc.invalidateQueries({ queryKey: ["staff"] }); },
   });
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
-  const ok = form.name.trim().length >= 2 && form.phone.trim().length >= 9 && form.role && STRONG.test(form.password);
+  const ok = form.name.trim().length >= 2 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim()) && form.role && STRONG.test(form.password);
   return (
     <Card title={t.addStaff}>
       <form onSubmit={(e) => { e.preventDefault(); create.mutate(); }} className="space-y-2">
         <input value={form.name} onChange={set("name")} placeholder={t.name} maxLength={80}
                className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
-        <input value={form.phone} onChange={set("phone")} placeholder="07XXXXXXXX" inputMode="tel"
+        <input value={form.email} onChange={set("email")} placeholder={t.email} type="email" inputMode="email" autoComplete="off"
+               className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
+        <input value={form.phone} onChange={set("phone")} placeholder={t.phoneOptional} inputMode="tel"
                className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
         <select value={form.role} onChange={set("role")} className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm">
           <option value="">{t.role}</option>
@@ -85,14 +87,14 @@ export default function StaffPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs text-faint">
-                <tr><th className="p-2">{t.name}</th><th className="p-2">{t.phone}</th><th className="p-2">{t.role}</th>
+                <tr><th className="p-2">{t.name}</th><th className="p-2">{t.email}</th><th className="p-2">{t.role}</th>
                   <th className="p-2">2FA</th><th className="p-2">{t.joined}</th><th className="p-2" /></tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {staff.data?.map((s) => (
                   <tr key={s.id} className={s.is_active ? "" : "opacity-60"}>
                     <td className="p-2"><Link href={`/users/${s.id}`} className="font-medium hover:underline">{s.name}</Link></td>
-                    <td className="p-2 tabular-nums">{s.phone}</td>
+                    <td className="p-2">{s.email ?? <span className="tabular-nums text-faint">{s.phone}</span>}</td>
                     <td className="p-2">{roleName(s.role)}</td>
                     <td className="p-2">{s.totp_enabled ? <span className="text-ok">{t.twofaOn}</span> : <span className="text-warn">{t.twofaOff}</span>}</td>
                     <td className="p-2">{fmtDate(s.created_at)}</td>

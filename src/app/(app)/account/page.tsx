@@ -1,5 +1,5 @@
 "use client";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLang, useStaff } from "@/components/providers";
 import { Button, Card, ErrorText } from "@/components/ui";
@@ -14,6 +14,13 @@ export default function AccountPage() {
   const [next, setNext] = useState("");
   const [again, setAgain] = useState("");
   const [done, setDone] = useState(false);
+  const [email, setEmail] = useState("");
+  const [emailPw, setEmailPw] = useState("");
+  const qc = useQueryClient();
+  const saveEmail = useMutation({
+    mutationFn: () => post("admin/auth/email", { email, current_password: emailPw }),
+    onSuccess: () => { setEmailPw(""); qc.invalidateQueries({ queryKey: ["me"] }); },
+  });
 
   const change = useMutation({
     mutationFn: () => post("admin/auth/change-password", { current_password: current, new_password: next }),
@@ -32,10 +39,23 @@ export default function AccountPage() {
       <h1 className="text-xl font-bold">{t.myAccount}</h1>
       {me && (
         <Card>
-          <p className="text-sm"><span className="font-semibold">{me.name}</span> · <span className="tabular-nums">{me.phone}</span></p>
+          <p className="text-sm"><span className="font-semibold">{me.name}</span> · {me.email ?? <span className="tabular-nums">{me.phone}</span>}</p>
           <p className="text-sm text-faint">{t.role}: {me.role}</p>
         </Card>
       )}
+      <Card title={t.loginEmail}>
+        <form onSubmit={(e) => { e.preventDefault(); saveEmail.mutate(); }} className="space-y-2">
+          <label className="block text-sm">{t.email}
+            <input type="email" value={email} placeholder={me?.email ?? "name@miraclemanpower.com"} autoComplete="email"
+                   onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full rounded-md border border-line bg-surface px-2 py-1.5" /></label>
+          <label className="block text-sm">{t.currentPassword}
+            <input type="password" value={emailPw} autoComplete="current-password" onChange={(e) => setEmailPw(e.target.value)}
+                   className="mt-1 w-full rounded-md border border-line bg-surface px-2 py-1.5" /></label>
+          <ErrorText error={saveEmail.error} />
+          {saveEmail.isSuccess && <p className="text-sm text-ok">✓ {t.saved}</p>}
+          <Button variant="primary" disabled={!email.includes("@") || !emailPw || saveEmail.isPending}>{t.saveEmail}</Button>
+        </form>
+      </Card>
       <Card title={t.changePassword}>
         {done ? <p className="text-sm text-ok">✓ {t.passwordChanged}</p> : (
           <form onSubmit={(e) => { e.preventDefault(); change.mutate(); }} className="space-y-2">

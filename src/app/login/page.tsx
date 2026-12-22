@@ -21,7 +21,7 @@ async function session(body: object) {
 export default function Login() {
   const { t, lang, setLang } = useLang();
   const [step, setStep] = useState<Step>({ kind: "password" });
-  const [phone, setPhone] = useState("");
+  const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [qr, setQr] = useState("");
@@ -36,7 +36,8 @@ export default function Login() {
     e.preventDefault();
     setBusy(true); setError("");
     try {
-      const data = await session({ step: "password", phone, password });
+      const who = login.includes("@") ? { email: login.trim() } : { phone: login.trim() };
+      const data = await session({ step: "password", ...who, password });
       setPassword("");
       setStep(data.stage === "setup"
         ? { kind: "setup", challenge: data.challenge, otpauth: data.otpauth_url, secret: data.secret }
@@ -78,9 +79,9 @@ export default function Login() {
 
         {step.kind === "password" ? (
           <form onSubmit={submitPassword} className="space-y-3">
-            <label className="block text-sm">{t.phone}
-              <input className={input} value={phone} onChange={(e) => setPhone(e.target.value)} required
-                     autoComplete="username" inputMode="tel" placeholder="07XXXXXXXX" autoFocus />
+            <label className="block text-sm">{t.email}
+              <input className={input} value={login} onChange={(e) => setLogin(e.target.value)} required
+                     autoComplete="username" inputMode="email" type="text" placeholder="name@miraclemanpower.com" autoFocus />
             </label>
             <label className="block text-sm">{t.password}
               <input className={input} type="password" value={password} onChange={(e) => setPassword(e.target.value)}

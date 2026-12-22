@@ -1,6 +1,6 @@
 export type Label = { en: string; si: string };
 
-export type Staff = { id: number; name: string; phone: string; role: string; capabilities: string[] };
+export type Staff = { id: number; name: string; phone: string | null; email: string | null; role: string; capabilities: string[] };
 
 export type SellerStats = {
   total_ads: number; rejected_ads: number; reports_against: number;
@@ -67,4 +67,4 @@ export type Role = {
   key: string; name: string; description: string; capabilities: string[];
   built_in: boolean; locked: boolean; members: number; updated_at: string | null;
 };
-export type StaffRow = { id: number; name: string; phone: string; role: string; is_active: boolean; totp_enabled: boolean; created_at: string };
+export type StaffRow = { id: number; name: string; phone: string | null; email: string | null; role: string; is_active: boolean; totp_enabled: boolean; created_at: string };

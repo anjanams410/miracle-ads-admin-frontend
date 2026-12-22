@@ -45,6 +45,7 @@ const en = {
   builtIn: "Built-in", custom: "Custom",
   capGroup_dashboard: "Dashboard", capGroup_ads: "Ads", capGroup_users: "Users", capGroup_money: "Money",
   capGroup_admin: "Administration",
+  email: "Email", loginEmail: "Login email", saveEmail: "Save email", phoneOptional: "Phone (optional)",
 };
 const si: typeof en = {
   overview: "සාරාංශය", moderation: "පරීක්ෂාව", reports: "පැමිණිලි", users: "පරිශීලකයින්", audit: "Audit ලොගය",
@@ -94,6 +95,7 @@ const si: typeof en = {
   builtIn: "මූලික", custom: "අභිරුචි",
   capGroup_dashboard: "පුවරුව", capGroup_ads: "දැන්වීම්", capGroup_users: "පරිශීලකයන්", capGroup_money: "මුදල්",
   capGroup_admin: "පරිපාලනය",
+  email: "ඊමේල්", loginEmail: "පිවිසුම් ඊමේල්", saveEmail: "ඊමේල් සුරකින්න", phoneOptional: "දුරකථනය (අත්‍යවශ්‍ය නැත)",
 };
 export const dict = { en, si };
 export type Dict = typeof en;

@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
 
   if (body.step === "password") {
-    const { status, data } = await forward("/admin/auth/login", { phone: body.phone, password: body.password });
+    const { status, data } = await forward("/admin/auth/login", { email: body.email, phone: body.phone, password: body.password });
     return NextResponse.json(data, { status });
   }
 
