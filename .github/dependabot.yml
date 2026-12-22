@@ -1,0 +1,20 @@
+# Version updates once a week, minor+patch grouped into one PR per ecosystem.
+# Security updates come separately and immediately (repo setting).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Colombo }
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Colombo }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Asia/Colombo }
+    groups:
+      actions:
+        patterns: ["*"]
