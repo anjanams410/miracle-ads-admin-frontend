@@ -26,4 +26,6 @@ QR code with an authenticator app.
 
 ## Production
 Never serve it over plain HTTP or a public IP:port. It goes live at https://ads-admin.miraclemanpower.com
-(nginx + Let's Encrypt), with `API_URL=http://api:8000` on the internal Docker network. See `Dockerfile`.
+(nginx + Let's Encrypt), with `API_URL=http://api:8000` on the internal Docker network.
+Deploy: `docker compose up -d --build` on the server, next to the API stack (it joins the `miracle-ads_default`
+network and listens on 127.0.0.1:3201 only). Steps are in the backend repo README.

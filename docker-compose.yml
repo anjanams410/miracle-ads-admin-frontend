@@ -1,0 +1,23 @@
+# Production: runs next to the Miracle Ads API stack (compose project "miracle-ads")
+# and joins its network, so the dashboard reaches the API at http://api:8000.
+# The port is bound to localhost only; nginx serves it over HTTPS.
+name: miracle-ads-admin
+
+services:
+  admin:
+    build:
+      context: .
+      args:
+        MEDIA_ORIGIN: ${MEDIA_ORIGIN:-https://ads.miraclemanpower.com}
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-3201}:3001"
+    networks: [miracle-ads]
+    mem_limit: 384m
+
+networks:
+  miracle-ads:
+    external: true
+    name: miracle-ads_default
