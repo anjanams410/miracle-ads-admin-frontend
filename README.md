@@ -1,7 +1,7 @@
-# miracle-admin
+# Miracle Ads: admin dashboard
 
 Staff dashboard for **Miracle Ads**: moderation, reports, users, safety settings, audit log.
-It is a separate repo and a separate deploy from the public site and API (`miracle-ads`).
+It is a separate repo and a separate deploy from the public website (`miracle-ads-client-frontend`) and the API (`miracle-ads-backend`).
 
 - Product backlog (epics, user stories, progress): [docs/backlog.md](docs/backlog.md)
 - Architecture & security rules: [docs/architecture.md](docs/architecture.md)
@@ -15,7 +15,7 @@ It is a separate repo and a separate deploy from the public site and API (`mirac
 - CSP, `X-Frame-Options: DENY`, `noindex`, HSTS in production.
 
 ## Run locally
-Needs the API from `miracle-ads/backend` running on http://localhost:8000.
+Needs the API from `miracle-ads-backend` running on http://localhost:8000.
 ```bash
 cp .env.example .env.local
 npm install
