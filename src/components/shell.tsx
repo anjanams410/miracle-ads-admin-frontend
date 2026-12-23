@@ -23,6 +23,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: "/payments", label: t.payments, cap: "revenue.view" },
     { href: "/audit", label: t.audit, cap: "audit.view" },
     { href: "/settings", label: t.settings, cap: "safety.manage" },
+    { href: "/banners", label: t.banners, cap: "banners.manage" },
     { href: "/staff", label: t.staffNav, cap: "staff.manage" },
     { href: "/roles", label: t.rolesNav, cap: "staff.manage" },
     { href: "/account", label: t.myAccount, cap: "" },

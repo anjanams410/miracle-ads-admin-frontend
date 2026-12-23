@@ -27,7 +27,8 @@ async function handle(req: Request, ctx: { params: Promise<{ path: string[] }> }
       // so the API's audit log records the staff member's real IP
       "X-Forwarded-For": req.headers.get("x-forwarded-for") || "",
     },
-    body: ["GET", "HEAD"].includes(req.method) ? undefined : await req.text(),
+    // bytes, not text: image uploads are multipart binary
+    body: ["GET", "HEAD"].includes(req.method) ? undefined : await req.arrayBuffer(),
     cache: "no-store",
   };
   const upstream = await fetch(`${API_URL}/${joined}${url.search}`, init);
