@@ -13,6 +13,7 @@ export type AdminListing = {
   attributes: Record<string, string | number>; status: string; reject_reason: string | null; is_top: boolean;
   views: number; created_at: string; published_at: string | null; expires_at: string | null;
   images: { id: number; url: string; thumb_url: string }[];
+  video: { status: "uploading" | "queued" | "processing" | "ready" | "failed"; mp4_url: string | null; poster_url: string | null } | null;
   seller: { id: number; name: string; member_since: string };
   flags: string[]; submitted_at: string | null; reviewed_at: string | null;
   claimed_by: string | null; claimed_until: string | null; seller_phone: string; seller_stats: SellerStats;

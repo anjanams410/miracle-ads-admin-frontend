@@ -9,6 +9,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${mediaOrigin}`,
+  `media-src 'self' ${mediaOrigin}`, // ad videos
   "font-src 'self' data:",
   "connect-src 'self'", // the browser only ever talks to this app (BFF); never to the API directly
   "frame-ancestors 'none'",

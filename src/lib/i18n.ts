@@ -52,6 +52,7 @@ const en = {
   deleteAccountStaff: "This is a staff account. Change their role to 'user' before deleting it.",
   typeDelete: "Type DELETE to confirm", deleteForever: "Delete this account",
   blockHelp: "Blocking logs them out and takes their ads down. You can unblock later.",
+  adVideo: "Ad video", videoPreparing: "This ad has a video that is still being prepared. Approve it in a few minutes, once you can watch the video.",
   banners: "Banners", newBanner: "New banner", editBanner: "Edit banner", bannerName: "Name (only staff see it)",
   advertiser: "Advertiser (optional)", slot: "Where it shows", everywhere: "Every category", allSubcategories: "Every subcategory",
   link: "Link", linkHelp: "A page on this site such as /promote, or a full https:// link.",

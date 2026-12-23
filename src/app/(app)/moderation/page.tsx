@@ -244,6 +244,14 @@ function ModerationInner() {
                 </div>
               )}
 
+              {detail.video?.status === "ready" && detail.video.mp4_url && (
+                <video key={detail.id} controls playsInline preload="none" src={detail.video.mp4_url} poster={detail.video.poster_url ?? undefined}
+                       aria-label={t.adVideo} className="max-h-80 w-full max-w-xl rounded-md bg-black" />
+              )}
+              {(detail.video?.status === "queued" || detail.video?.status === "processing") && (
+                <p className="rounded-md bg-warn p-2 text-sm text-ink">{t.videoPreparing}</p>
+              )}
+
               <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
                 <div className="space-y-4">
                   <section className="rounded-lg border border-line bg-surface p-3">
