@@ -69,3 +69,15 @@ export type Role = {
   built_in: boolean; locked: boolean; members: number; updated_at: string | null;
 };
 export type StaffRow = { id: number; name: string; phone: string | null; email: string | null; role: string; is_active: boolean; totp_enabled: boolean; created_at: string };
+
+export type BannerKind = "desktop" | "mobile" | "desktop_si" | "mobile_si";
+export type BannerInput = {
+  name: string; advertiser: string; slot: string; category: string | null; subcategory: string | null;
+  link_url: string; alt_en: string; alt_si: string; starts_at: string | null; ends_at: string | null;
+  active: boolean; priority: number;
+};
+export type Banner = BannerInput & {
+  id: number; images: Partial<Record<BannerKind, string>>; status: "live" | "draft" | "scheduled" | "expired" | "off";
+  impressions: number; clicks: number; created_at: string; updated_at: string;
+};
+export type BannerMeta = { slots: Record<string, string>; sizes: Record<string, [number, number]>; kinds: Record<BannerKind, string> };

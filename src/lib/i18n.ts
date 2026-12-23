@@ -52,6 +52,19 @@ const en = {
   deleteAccountStaff: "This is a staff account. Change their role to 'user' before deleting it.",
   typeDelete: "Type DELETE to confirm", deleteForever: "Delete this account",
   blockHelp: "Blocking logs them out and takes their ads down. You can unblock later.",
+  banners: "Banners", newBanner: "New banner", editBanner: "Edit banner", bannerName: "Name (only staff see it)",
+  advertiser: "Advertiser (optional)", slot: "Where it shows", everywhere: "Every category", allSubcategories: "Every subcategory",
+  link: "Link", linkHelp: "A page on this site such as /promote, or a full https:// link.",
+  altEn: "What the banner says (English)", altSi: "What the banner says (Sinhala)",
+  altHelp: "Read out by screen readers and shown if the image cannot load. Sellers see it, so write both languages.",
+  startsAt: "Starts (optional)", endsAt: "Ends (optional)", priority: "Priority (0–100)",
+  priorityHelp: "The most specific banner wins (subcategory, then category, then every category); then the higher priority. Equal banners take turns.",
+  bannerImages: "Images", imageNeeded: "needed", imageOptional: "optional, Sinhala site",
+  uploadImage: "Upload", replaceImage: "Replace", removeImage: "Remove", saveFirst: "Save the banner first, then add the images.",
+  sizeHint: "{w}×{h} px or bigger with the same shape. JPG, PNG or WEBP.", preview: "Preview", sponsored: "Sponsored",
+  desktopView: "Computer", mobileView: "Phone", impressions: "Seen", clicks: "Clicks", ctr: "Click rate",
+  draft: "Draft (images missing)", scheduled: "Scheduled", off: "Off", noBanners: "No banners yet.",
+  deleteBanner: "Delete banner", confirmDeleteBanner: "Click again to delete this banner and its images for good.",
 };
 // The admin dashboard is English only (owner's decision, 2026-12-23). Staff-facing data that has both
 // languages (reject reasons, role names) is shown in English too.

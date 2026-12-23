@@ -38,6 +38,7 @@ export function StatusBadge({ status }: { status: string }) {
   const style: Record<string, string> = {
     pending: "bg-warn text-ink", live: "bg-ok text-white", rejected: "bg-danger text-white",
     sold: "bg-muted text-faint", deleted: "bg-muted text-faint", expired: "bg-muted text-faint",
+    draft: "bg-warn text-ink", scheduled: "bg-muted text-ink", off: "bg-muted text-faint",
   };
   return <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${style[status] || "bg-muted"}`}>
     {(t as Record<string, string>)[status] || status}</span>;
