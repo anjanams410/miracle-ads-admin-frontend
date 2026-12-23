@@ -16,7 +16,7 @@ function groupLabel(t: Dict, g: string) {
 function Permissions({ caps, selected, onToggle, disabled }: {
   caps: Capability[]; selected: Set<string>; onToggle: (k: string) => void; disabled: boolean;
 }) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   return (
     <div className="space-y-3">
       {GROUPS.map((g) => {
@@ -30,7 +30,7 @@ function Permissions({ caps, selected, onToggle, disabled }: {
                 <label key={c.key} className={`flex items-start gap-2 rounded-md border border-line p-2 text-sm ${disabled ? "opacity-70" : "cursor-pointer hover:bg-muted"}`}>
                   <input type="checkbox" className="mt-0.5" checked={selected.has(c.key)} disabled={disabled}
                          onChange={() => onToggle(c.key)} />
-                  <span>{lang === "si" ? c.label_si : c.label_en}<br /><span className="text-xs text-faint">{c.key}</span></span>
+                  <span>{c.label_en}<br /><span className="text-xs text-faint">{c.key}</span></span>
                 </label>
               ))}
             </div>

@@ -7,8 +7,13 @@ import { Button, Empty, ErrorText, FlagBadge, NoAccess, StatusBadge, fmtDate, fm
 import { ApiError, api, post } from "@/lib/api";
 import type { AdminListing, Category, ReasonTpl } from "@/lib/types";
 
-type Pending = { id: number; kind: "approve" | "reject"; body?: object; timer: ReturnType<typeof setTimeout>; title: string };
+type Kind = "approve" | "reject" | "delete";
+type Pending = { id: number; kind: Kind; body?: object; timer: ReturnType<typeof setTimeout>; title: string };
+type Tab = "pending" | "live" | "rejected" | "sold" | "all";
+const TABS: Tab[] = ["pending", "live", "rejected", "sold", "all"];
 const UNDO_MS = 10_000;
+const MIN_DELETE_REASON = 3; // mirrors DeleteIn in the API
+const ACTION_PATH: Record<Kind, string> = { approve: "approve", reject: "reject", delete: "delete" };
 
 function waited(iso: string | null) {
   if (!iso) return "";
@@ -17,17 +22,21 @@ function waited(iso: string | null) {
 }
 
 function ModerationInner() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const qc = useQueryClient();
   const allowed = useCan("ads.moderate");
   const params = useSearchParams();
-  const [status, setStatus] = useState<"pending" | "live">(params.get("status") === "live" ? "live" : "pending");
+  const [status, setStatus] = useState<Tab>(() => {
+    const s = params.get("status") as Tab | null;
+    return s && TABS.includes(s) ? s : "pending";
+  });
   const [q, setQ] = useState(params.get("q") || "");
   const [search, setSearch] = useState(params.get("q") || "");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [detail, setDetail] = useState<AdminListing | null>(null);
   const [lockMsg, setLockMsg] = useState("");
-  const [rejecting, setRejecting] = useState(false);
+  const [panel, setPanel] = useState<"reject" | "delete" | null>(null);
+  const [deleteReason, setDeleteReason] = useState("");
   const [reasonId, setReasonId] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const [hidden, setHidden] = useState<Set<number>>(new Set());
@@ -49,8 +58,7 @@ function ModerationInner() {
   // --- send an action now (after the undo window, or when flushed)
   const send = useCallback(async (p: Pending) => {
     try {
-      if (p.kind === "approve") await post(`admin/listings/${p.id}/approve`);
-      else await post(`admin/listings/${p.id}/reject`, p.body);
+      await post(`admin/listings/${p.id}/${ACTION_PATH[p.kind]}`, p.body);
     } catch (e) {
       setError(`#${p.id}: ${(e as Error).message}`);
       setHidden((h) => { const n = new Set(h); n.delete(p.id); return n; });
@@ -74,7 +82,7 @@ function ModerationInner() {
 
   // --- select = claim (5-minute lock)
   const select = useCallback(async (id: number | null) => {
-    setSelectedId(id); setRejecting(false); setNote(""); setReasonId(null); setLockMsg(""); setError("");
+    setSelectedId(id); setPanel(null); setNote(""); setReasonId(null); setDeleteReason(""); setLockMsg(""); setError("");
     if (id === null) { setDetail(null); return; }
     const fromList = (queue.data || []).find((x) => x.id === id) || null;
     setDetail(fromList);
@@ -92,7 +100,7 @@ function ModerationInner() {
     if (selectedId === null || !items.some((x) => x.id === selectedId)) select(items[0].id);
   }, [items, selectedId, select]);
 
-  function act(kind: "approve" | "reject", body?: object) {
+  function act(kind: Kind, body?: object) {
     if (!detail) return;
     flush();
     const id = detail.id;
@@ -118,7 +126,18 @@ function ModerationInner() {
     act("reject", { reason_id: reasonId, note: note.trim() || null });
   }
 
-  // --- keyboard: A approve, R reject, J/K next/prev, 1-9 pick reason, Enter confirm, Esc cancel
+  function confirmDelete() {
+    const reason = deleteReason.trim();
+    if (reason.length < MIN_DELETE_REASON) return;
+    act("delete", { reason });
+  }
+
+  // what the selected ad allows, from its own status (the "all" tab mixes statuses)
+  const canApprove = !!detail && ["pending", "rejected"].includes(detail.status);
+  const canReject = !!detail && ["pending", "live"].includes(detail.status);
+  const canDelete = !!detail && detail.status !== "deleted";
+
+  // --- keyboard: A approve, R reject, D delete, J/K next/prev, 1-9 pick reason, Enter confirm, Esc cancel
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -127,12 +146,13 @@ function ModerationInner() {
       const k = e.key.toLowerCase();
       if (k === "j" && idx < items.length - 1) select(items[idx + 1].id);
       else if (k === "k" && idx > 0) select(items[idx - 1].id);
-      else if (k === "a" && detail && status === "pending" && !lockMsg && !rejecting) act("approve");
-      else if (k === "r" && detail && !lockMsg) setRejecting(true);
+      else if (k === "a" && canApprove && !lockMsg && !panel) act("approve");
+      else if (k === "r" && canReject && !lockMsg) setPanel("reject");
+      else if (k === "d" && canDelete && !lockMsg) setPanel("delete");
       else if (k === "z" && pending) undo();
-      else if (k === "escape") setRejecting(false);
-      else if (rejecting && /^[1-9]$/.test(k)) setReasonId(reasons.data?.[Number(k) - 1]?.id ?? null);
-      else if (rejecting && k === "enter") confirmReject();
+      else if (k === "escape") setPanel(null);
+      else if (panel === "reject" && /^[1-9]$/.test(k)) setReasonId(reasons.data?.[Number(k) - 1]?.id ?? null);
+      else if (panel === "reject" && k === "enter") confirmReject();
       else return;
       e.preventDefault();
     }
@@ -143,13 +163,13 @@ function ModerationInner() {
   if (!allowed) return <NoAccess />;
 
   const cat = cats.data?.find((c) => c.slug === detail?.category);
-  const label = (l?: { en: string; si: string }) => (l ? l[lang] || l.en : "");
+  const label = (l?: { en: string; si: string }) => l?.en ?? "";
 
   return (
     <div className="flex h-[calc(100vh-3rem)] flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-3 text-xl font-bold">{t.moderation}</h1>
-        {(["pending", "live"] as const).map((s) => (
+        {TABS.map((s) => (
           <Button key={s} variant={status === s ? "primary" : "default"} onClick={() => { flush(); setStatus(s); setSelectedId(null); }}>
             {t[s]}
           </Button>
@@ -166,7 +186,7 @@ function ModerationInner() {
       <div className="flex min-h-0 flex-1 gap-4">
         {/* queue */}
         <ul className="w-80 shrink-0 space-y-1.5 overflow-y-auto pr-1">
-          {items.length === 0 && !queue.isLoading && <Empty>{t.queueEmpty}</Empty>}
+          {items.length === 0 && !queue.isLoading && <Empty>{status === "pending" ? t.queueEmpty : t.noAds}</Empty>}
           {items.map((x) => (
             <li key={x.id}>
               <button onClick={() => select(x.id)}
@@ -175,7 +195,9 @@ function ModerationInner() {
                   <span className="line-clamp-2 flex-1 font-medium">{x.title}</span>
                   <span className="shrink-0 text-xs text-faint">{waited(x.submitted_at)}</span>
                 </div>
-                <p className="mt-0.5 text-xs text-faint">#{x.id} · {x.category} › {x.subcategory}</p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-faint">
+                  {status === "all" && <StatusBadge status={x.status} />}#{x.id} · {x.category} › {x.subcategory}
+                </p>
                 {(x.flags.length > 0 || x.claimed_by) && (
                   <div className="mt-1 flex flex-wrap gap-1">
                     {x.flags.map((f) => <FlagBadge key={f} flag={f} />)}
@@ -254,31 +276,56 @@ function ModerationInner() {
               </div>
 
               {/* actions */}
-              {!lockMsg && (
+              {!lockMsg && canDelete && (
                 <div className="sticky bottom-0 space-y-3 rounded-lg border border-line bg-surface p-3 shadow">
-                  {!rejecting ? (
-                    <div className="flex gap-2">
-                      {status === "pending" && <Button variant="ok" onClick={() => act("approve")}>✓ {t.approve} <kbd className="ml-1 border-white/40">A</kbd></Button>}
-                      <Button variant="danger" onClick={() => setRejecting(true)}>✕ {status === "live" ? t.takeDown : t.reject} <kbd className="ml-1 border-white/40">R</kbd></Button>
+                  {panel === null && (
+                    <div className="flex flex-wrap gap-2">
+                      {canApprove && <Button variant="ok" onClick={() => act("approve")}>✓ {t.approve} <kbd className="ml-1 border-white/40">A</kbd></Button>}
+                      {canReject && <Button variant="danger" onClick={() => setPanel("reject")}>✕ {detail.status === "live" ? t.takeDown : t.reject} <kbd className="ml-1 border-white/40">R</kbd></Button>}
+                      <Button className="ml-auto text-danger" onClick={() => setPanel("delete")}>🗑 {t.deleteAd} <kbd className="ml-1">D</kbd></Button>
                     </div>
-                  ) : (
+                  )}
+                  {panel === "reject" && (
                     <div className="space-y-2">
                       <p className="text-sm font-semibold">{t.chooseReason}</p>
                       <div className="grid gap-1 sm:grid-cols-2">
                         {reasons.data?.map((r, i) => (
                           <label key={r.id} className={`flex cursor-pointer gap-2 rounded border p-2 text-sm ${reasonId === r.id ? "border-danger bg-muted" : "border-line"}`}>
                             <input type="radio" name="reason" checked={reasonId === r.id} onChange={() => setReasonId(r.id)} />
-                            <span><kbd>{i + 1}</kbd> {lang === "si" ? r.text_si : r.text_en}</span>
+                            <span><kbd>{i + 1}</kbd> {r.text_en}</span>
                           </label>
                         ))}
                       </div>
                       <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder={t.note}
                              className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
                       <div className="flex gap-2">
-                        <Button variant="danger" disabled={!reasonId} onClick={confirmReject}>{status === "live" ? t.takeDown : t.reject} <kbd className="ml-1 border-white/40">Enter</kbd></Button>
-                        <Button onClick={() => setRejecting(false)}>Esc</Button>
+                        <Button variant="danger" disabled={!reasonId} onClick={confirmReject}>{detail.status === "live" ? t.takeDown : t.reject} <kbd className="ml-1 border-white/40">Enter</kbd></Button>
+                        <Button onClick={() => setPanel(null)}>Esc</Button>
                       </div>
                     </div>
+                  )}
+                  {panel === "delete" && (
+                    <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); confirmDelete(); }}>
+                      <p className="text-sm font-semibold text-danger">🗑 {t.deleteAd}: #{detail.id}</p>
+                      <p className="text-xs text-faint">{t.deleteHelp}</p>
+                      <label className="block text-xs font-semibold text-faint" htmlFor="delete-reason">{t.deleteReason}</label>
+                      <input id="delete-reason" autoFocus required minLength={MIN_DELETE_REASON} maxLength={300}
+                             value={deleteReason} onChange={(e) => setDeleteReason(e.target.value)}
+                             className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
+                      {reasons.data && reasons.data.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {reasons.data.map((r) => {
+                            const text = r.text_en;
+                            return <button key={r.id} type="button" onClick={() => setDeleteReason(text)}
+                                           className="rounded-full border border-line px-2 py-0.5 text-xs hover:bg-muted">{text}</button>;
+                          })}
+                        </div>
+                      )}
+                      <div className="flex gap-2">
+                        <Button type="submit" variant="danger" disabled={deleteReason.trim().length < MIN_DELETE_REASON}>{t.confirmDelete}</Button>
+                        <Button type="button" onClick={() => setPanel(null)}>{t.cancel}</Button>
+                      </div>
+                    </form>
                   )}
                 </div>
               )}
@@ -289,7 +336,7 @@ function ModerationInner() {
 
       {pending && (
         <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-lg bg-ink px-4 py-2.5 text-sm text-bg shadow-lg">
-          <span>{pending.kind === "approve" ? t.approved : t.rejectedMsg}: <b>{pending.title.slice(0, 40)}</b></span>
+          <span>{{ approve: t.approved, reject: t.rejectedMsg, delete: t.deletedMsg }[pending.kind]}: <b>{pending.title.slice(0, 40)}</b></span>
           <button onClick={undo} className="font-bold text-warn underline">{t.undo} (Z)</button>
         </div>
       )}

@@ -37,7 +37,7 @@ export default function ReportsPage() {
               {g.details.slice(0, 3).map((d, i) => <p key={i} className="mt-1 text-sm italic text-faint">“{d}”</p>)}
             </div>
             <div className="flex gap-2">
-              <Link href={`/moderation?status=${g.listing_status === "live" ? "live" : "pending"}&q=${g.listing_id}`}
+              <Link href={`/moderation?status=all&q=${g.listing_id}`}
                     className="rounded-md border border-line px-3 py-1.5 text-sm hover:bg-muted">{t.openAd}</Link>
               <Button variant="ok" disabled={resolve.isPending} onClick={() => resolve.mutate(g.listing_id)}>{t.resolve}</Button>
             </div>

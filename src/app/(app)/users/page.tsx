@@ -45,10 +45,11 @@ export default function UsersPage() {
               <tr key={u.id} className="border-t border-line hover:bg-muted">
                 <td className="p-2"><Link href={`/users/${u.id}`} className="font-medium text-brand hover:underline">{u.name}</Link>
                   {u.is_verified && <span className="ml-1 text-ok">✓</span>}</td>
-                <td className="p-2 tabular-nums">{u.phone}</td>
+                <td className="p-2 tabular-nums">{u.deleted ? "—" : u.phone}</td>
                 <td className="p-2">{u.role}</td>
                 <td className="p-2">{u.ads}</td>
-                <td className="p-2">{u.is_active ? "" : <span className="font-semibold text-danger">{t.blocked}</span>}</td>
+                <td className="p-2">{u.deleted ? <span className="text-faint">{t.accountDeleted}</span>
+                  : u.is_active ? "" : <span className="font-semibold text-danger">{t.blocked}</span>}</td>
                 <td className="p-2 text-faint">{fmtDate(u.created_at)}</td>
               </tr>
             ))}

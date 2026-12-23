@@ -7,7 +7,7 @@ import type { Overview } from "@/lib/types";
 import { useCan, useLang, useStaff } from "./providers";
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { t, lang, setLang } = useLang();
+  const { t } = useLang();
   const path = usePathname();
   const { data: me } = useStaff();
   const canKpi = useCan("kpi.view");
@@ -55,9 +55,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div className="space-y-2 border-t border-line p-3 text-xs">
           {me && <p><span className="font-semibold">{me.name}</span><br /><span className="text-faint">{me.role}</span></p>}
           <div className="flex gap-2">
-            <button onClick={() => setLang(lang === "en" ? "si" : "en")} className="rounded border border-line px-2 py-1">
-              {lang === "en" ? "සිංහල" : "English"}
-            </button>
             <button onClick={logout} className="rounded border border-line px-2 py-1">{t.logout}</button>
           </div>
         </div>

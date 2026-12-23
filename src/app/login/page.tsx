@@ -1,8 +1,8 @@
 "use client";
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
-import { useLang } from "@/components/providers";
 import { Button } from "@/components/ui";
+import { dict } from "@/lib/i18n";
 
 type Step =
   | { kind: "password" }
@@ -18,8 +18,10 @@ async function session(body: object) {
   return data;
 }
 
+// The admin app is English only (owner's decision, 2026-12-23).
+const t = dict.en;
+
 export default function Login() {
-  const { t, lang, setLang } = useLang();
   const [step, setStep] = useState<Step>({ kind: "password" });
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
@@ -71,12 +73,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-sm space-y-4 rounded-xl border border-line bg-surface p-6 shadow-sm">
-        <div className="flex items-baseline justify-between">
-          <h1 className="text-lg font-bold">Miracle Ads · {t.login}</h1>
-          <button onClick={() => setLang(lang === "en" ? "si" : "en")} className="text-xs text-brand">
-            {lang === "en" ? "සිංහල" : "English"}
-          </button>
-        </div>
+        <h1 className="text-lg font-bold">Miracle Ads · {t.login}</h1>
 
         {step.kind === "password" ? (
           <form onSubmit={submitPassword} className="space-y-3">

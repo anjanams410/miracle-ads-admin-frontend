@@ -17,6 +17,8 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const [role, setRole] = useState("");
+  const [delReason, setDelReason] = useState("");
+  const [confirmWord, setConfirmWord] = useState("");
 
   const user = useQuery({ queryKey: ["user", id], queryFn: () => api<UserDetail>(`admin/users/${id}`), enabled: canView });
   const roles = useQuery({ queryKey: ["roles"], queryFn: () => api<Role[]>("admin/roles"), enabled: canStaff });
@@ -36,10 +38,11 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
     <div className="space-y-4">
       <header className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-xl font-bold">{u.name}</h1>
-        <span className="text-faint tabular-nums">{u.phone}</span>
+        {!u.deleted && <span className="text-faint tabular-nums">{u.phone}</span>}
         <span className="rounded bg-muted px-2 text-sm">{u.role}</span>
         {u.is_verified && <span className="font-semibold text-ok">✓ {t.verified}</span>}
-        {!u.is_active && <span className="font-semibold text-danger">{t.blocked}</span>}
+        {u.deleted ? <span className="font-semibold text-danger">{t.accountDeleted}</span>
+          : !u.is_active && <span className="font-semibold text-danger">{t.blocked}</span>}
         {u.role !== "user" && <span className="text-xs text-faint">{t.twofa}: {u.totp_enabled ? "on" : "not set up"}</span>}
       </header>
       <ErrorText error={act.error} />
@@ -67,9 +70,10 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
             </ul>
           </Card>
 
-          {canManage && !self && (
+          {canManage && !self && !u.deleted && (
             <Card title={`${t.block} / ${t.verify}`}>
               <div className="space-y-2">
+                <p className="text-xs text-faint">{t.blockHelp}</p>
                 <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t.reason}
                        className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
                 <div className="flex flex-wrap gap-2">
@@ -85,7 +89,30 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
             </Card>
           )}
 
-          {canStaff && !self && (
+          {canManage && !self && !u.deleted && (
+            <Card title={t.deleteAccount}>
+              {u.role !== "user" ? <p className="text-sm text-faint">{t.deleteAccountStaff}</p> : (
+                <form className="space-y-2" onSubmit={(e) => {
+                  e.preventDefault();
+                  act.mutate({ path: "delete", body: { reason: delReason.trim() } }, { onSuccess: () => { setDelReason(""); setConfirmWord(""); } });
+                }}>
+                  <p className="text-xs text-faint">{t.deleteAccountHelp}</p>
+                  <input value={delReason} onChange={(e) => setDelReason(e.target.value)} placeholder={t.reason} maxLength={300}
+                         aria-label={t.reason} className="w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
+                  <label className="block text-xs text-faint">{t.typeDelete}
+                    <input value={confirmWord} onChange={(e) => setConfirmWord(e.target.value)} autoComplete="off"
+                           className="mt-1 w-full rounded-md border border-line bg-surface px-2 py-1.5 text-sm" />
+                  </label>
+                  <Button type="submit" variant="danger"
+                          disabled={delReason.trim().length < 3 || confirmWord.trim() !== "DELETE" || act.isPending}>
+                    🗑 {t.deleteForever}
+                  </Button>
+                </form>
+              )}
+            </Card>
+          )}
+
+          {canStaff && !self && !u.deleted && (
             <Card title={t.changeRole}>
               <div className="flex gap-2">
                 <select value={role || u.role} onChange={(e) => setRole(e.target.value)}

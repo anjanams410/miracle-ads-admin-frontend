@@ -33,6 +33,7 @@ export type ReportGroup = {
 
 export type UserRow = {
   id: number; name: string; phone: string; role: string; is_active: boolean; is_verified: boolean;
+  deleted?: boolean; // erased account (PDPA): personal details are gone
   created_at: string; ads: number;
 };
 
