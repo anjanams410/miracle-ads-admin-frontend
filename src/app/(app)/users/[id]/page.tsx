@@ -13,6 +13,7 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
   const { data: me } = useStaff();
   const canView = useCan("users.view");
   const canManage = useCan("users.manage");
+  const canDelete = useCan("users.delete");
   const canStaff = useCan("staff.manage");
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
@@ -89,7 +90,7 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
             </Card>
           )}
 
-          {canManage && !self && !u.deleted && (
+          {canDelete && !self && !u.deleted && (
             <Card title={t.deleteAccount}>
               {u.role !== "user" ? <p className="text-sm text-faint">{t.deleteAccountStaff}</p> : (
                 <form className="space-y-2" onSubmit={(e) => {
