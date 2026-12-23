@@ -20,6 +20,12 @@ export async function POST(req: Request) {
 
   if (body.step === "password") {
     const { status, data } = await forward("/admin/auth/login", { email: body.email, phone: body.phone, password: body.password });
+    if (status === 200 && data?.stage === "done" && data.access_token) {
+      // 2FA switched off on the server (testing only): the password step already gives the session
+      const res = NextResponse.json({ stage: "done", staff: data.staff });
+      res.cookies.set(SESSION_COOKIE, data.access_token, cookieOptions(IDLE_SECONDS));
+      return res;
+    }
     return NextResponse.json(data, { status });
   }
 

@@ -39,6 +39,7 @@ export default function Login() {
       const who = login.includes("@") ? { email: login.trim() } : { phone: login.trim() };
       const data = await session({ step: "password", ...who, password });
       setPassword("");
+      if (data.stage === "done") { window.location.href = "/"; return; }
       setStep(data.stage === "setup"
         ? { kind: "setup", challenge: data.challenge, otpauth: data.otpauth_url, secret: data.secret }
         : { kind: "verify", challenge: data.challenge });
