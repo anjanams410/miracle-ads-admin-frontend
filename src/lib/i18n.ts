@@ -66,6 +66,18 @@ const en = {
   desktopView: "Computer", mobileView: "Phone", impressions: "Seen", clicks: "Clicks", ctr: "Click rate",
   draft: "Draft (images missing)", scheduled: "Scheduled", off: "Off", noBanners: "No banners yet.",
   deleteBanner: "Delete banner", confirmDeleteBanner: "Click again to delete this banner and its images for good.",
+  // Navigation groups & dashboard polish
+  navGroupCore: "Dashboard",
+  navGroupOps: "Operations",
+  navGroupAdmin: "Administration",
+  overviewSubtitle: "Real-time moderation queue, user activity, and revenue metrics.",
+  quickActions: "Quick actions",
+  reviewModeration: "Review moderation queue",
+  reviewReports: "Handle open reports",
+  manageBanners: "Manage ad banners",
+  manageUsers: "Browse users",
+  liveStatus: "API connected",
+  signInSubtitle: "Sign in with your Miracle Ads staff account",
 };
 // The admin dashboard is English only (owner's decision, 2026-12-23). Staff-facing data that has both
 // languages (reject reasons, role names) is shown in English too.
